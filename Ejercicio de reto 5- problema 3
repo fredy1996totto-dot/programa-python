@@ -1,0 +1,38 @@
+def calcular_cantidad_a_pedir(stock_actual: int, stock_minimo: int) -> int:
+    """Calcula la cantidad exacta a pedir según el stock actual y mínimo."""
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+
+
+def generar_reporte_reabastecimiento(inventario: list[list]) -> list[tuple[str, int]]:
+    """Recorre la matriz de inventario y devuelve (nombre, cantidad_a_pedir)."""
+    reporte = []
+    for item in inventario:
+        # Formato: [Código, Nombre, Stock actual, Stock mínimo requerido]
+        _, nombre, stock_actual, stock_minimo = item
+        cantidad_pedir = calcular_cantidad_a_pedir(stock_actual, stock_minimo)
+        reporte.append((nombre, cantidad_pedir))
+    return reporte
+
+
+def main() -> None:
+    # Matriz con al menos 5 artículos
+    inventario = [
+        ["A001", "Cuaderno rayado", 8, 15],
+        ["A002", "Bolígrafo negro", 40, 25],
+        ["A003", "Resma papel carta", 5, 12],
+        ["A004", "Grapadora metálica", 10, 10],
+        ["A005", "Marcador permanente", 3, 20],
+        ["A006", "Cinta adhesiva", 18, 10],
+    ]
+
+    resultado = generar_reporte_reabastecimiento(inventario)
+
+    print("=== LISTA DE REABASTECIMIENTO ===")
+    for nombre, cantidad in resultado:
+        print(f"- {nombre}: pedir {cantidad} unidad(es)")
+
+
+if __name__ == "__main__":
+    main()
